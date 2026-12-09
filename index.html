@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -2130,7 +2130,6 @@ function openLevelUp(){
 function startStage(n){
   stage = Math.max(1, Math.min(LEVELS.length, n));
   initAudio();
-  initAudio();
   reset();
   ["ovStart","ovLevel","ovEnd","ovPause"].forEach(id => document.getElementById(id).classList.remove("show"));
   document.getElementById("bossBar").style.display = "none";
@@ -2199,10 +2198,7 @@ let last = 0, acc = 0;
 const STEP = 1/60;
 
 function loop(now){
-  $("btnNext").addEventListener("click", () => { SFX.ui(); startStage(stage + 1); });
-$("btnBack").addEventListener("click", () => { SFX.ui(); toSelect(); });
-renderLevels();
-requestAnimationFrame(loop);
+  requestAnimationFrame(loop);   // 只在这里排下一帧
   if (!last) last = now;
   let dt = (now - last)/1000;
   last = now;
@@ -2348,6 +2344,7 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
 
 
 
